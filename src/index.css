@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-netflix-red: #E50914;
+  --color-netflix-dark: #141414;
+  --color-netflix-black: #000000;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white font-sans antialiased;
+    background-color: var(--color-netflix-black);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #666;
+  }
+}
+
+@layer components {
+  .movie-row-container {
+    @apply relative mb-8 px-4 md:px-12;
+  }
+
+  .movie-card {
+    @apply relative flex-shrink-0 transition-all duration-300 ease-out cursor-pointer;
+    width: 200px;
+    height: 112px;
+  }
+
+  .movie-card:hover {
+    @apply z-50 scale-125 shadow-2xl;
+  }
+
+  .hero-banner {
+    @apply relative h-[80vh] w-full bg-cover bg-center flex items-center px-4 md:px-12 pt-20;
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+
+  .btn-primary {
+    @apply bg-white text-black px-6 py-2 rounded font-bold flex items-center gap-2 hover:bg-white/80 transition-all;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-500/50 text-white px-6 py-2 rounded font-bold flex items-center gap-2 hover:bg-gray-500/30 transition-all;
+  }
+}

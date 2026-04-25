@@ -1,0 +1,6 @@
+{
+  "name": "Netflix Clone",
+  "description": "A high-performance cinematic movie streaming platform built with React and Firebase, featuring TMDB integration, personalized watchlists, and a sleek dark UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "WatchlistItem": {
+      "title": "Watchlist Item",
+      "description": "A movie added to the user's watchlist",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "integer" },
+        "title": { "type": "string" },
+        "posterPath": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["movieId", "title", "addedAt"]
+    },
+    "HistoryItem": {
+      "title": "History Item",
+      "description": "A movie the user has watched",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "integer" },
+        "title": { "type": "string" },
+        "posterPath": { "type": "string" },
+        "watchedAt": { "type": "string", "format": "date-time" },
+        "progress": { "type": "number" }
+      },
+      "required": ["movieId", "watchedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "users/{userId}/watchlist/{movieId}": {
+      "schema": "WatchlistItem",
+      "description": "Movies in the user's watchlist"
+    },
+    "users/{userId}/history/{movieId}": {
+      "schema": "HistoryItem",
+      "description": "User's watch history"
+    }
+  }
+}
